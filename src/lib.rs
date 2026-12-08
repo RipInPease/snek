@@ -114,6 +114,20 @@ impl Snek {
             false
         }
     }
+
+    /// Stupid functions gives the char for the mouth
+    fn mouth_char(&self) -> char {
+        if self.direction.is_none() {
+            return '█';
+        }
+        
+        match self.direction.as_ref().unwrap() {
+            Direction::Up       => '🮦',
+            Direction::Down     => '🮧',
+            Direction::Right    => '🮤',
+            Direction::Left     => '🮥',
+        }
+    }
 }
 
 impl Draw for Snek {
@@ -125,12 +139,12 @@ impl Draw for Snek {
             draw_to,
             style::SetForegroundColor(style::Color::DarkGreen),
             cursor::MoveTo(self.head().0, self.head().1),
-            style::Print("█"),
+            style::Print(self.mouth_char()),
             style::SetForegroundColor(style::Color::Green),
         ).expect("Failed to draw snek");
 
         // Draw body
-        for (x, y) in &self.pieces {
+        for (x, y) in self.pieces.iter().skip(1) {
             crossterm::queue!(
                 draw_to,
                 cursor::MoveTo(*x, *y),
