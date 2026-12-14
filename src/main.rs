@@ -39,6 +39,7 @@ fn init() {
 
     crossterm::execute!(
         std::io::stdout(),
+        terminal::Clear(terminal::ClearType::All),
         terminal::Clear(terminal::ClearType::Purge),
         cursor::Hide,
         cursor::DisableBlinking,
@@ -56,6 +57,7 @@ fn end_app() {
         cursor::EnableBlinking,
         cursor::MoveTo(0, 0),
         style::SetForegroundColor(style::Color::White),
+        terminal::Clear(terminal::ClearType::All),
         terminal::Clear(terminal::ClearType::Purge),
     ).expect("Failed to init terminal");
 
@@ -72,7 +74,8 @@ fn draw(grid: &snek::Grid) {
     crossterm::queue!(
         &mut stdout, 
         terminal::BeginSynchronizedUpdate,
-        terminal::Clear(terminal::ClearType::Purge)
+        terminal::Clear(terminal::ClearType::All),
+        terminal::Clear(terminal::ClearType::Purge),
     ).expect("Failed to draw to terminal");
     
     grid.draw(&mut stdout);
